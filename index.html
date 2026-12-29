@@ -13,6 +13,10 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #050914;
     color: #f4f1f8;
@@ -125,6 +129,13 @@ h2 {
     margin-bottom: 18px;
 }
 
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
 .memory p {
     line-height: 1.8;
     color: #d4d9e4;
@@ -155,12 +166,20 @@ footer {
 }
 
 @keyframes appear {
-    from {opacity: 0; transform: translateY(20px);}
-    to {opacity: 1; transform: translateY(0);}
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes beat {
-    50% {transform: scale(1.2);}
+    50% {
+        transform: scale(1.2);
+    }
 }
 </style>
 </head>
@@ -180,13 +199,129 @@ footer {
 </div>
 
 <div id="letter">
+
 <h2>To my favourite person...</h2>
 
 <p>
 One year ago, I had no idea how beautiful,
 complicated and meaningful this journey would become.
+
 <br><br>
 
 Un an déjà... Et quand je regarde derrière nous,
 je ne vois pas seulement le temps qui passe.
-Je vois nos souvenirs,
+Je vois nos souvenirs, nos rires, nos petites disputes,
+nos conversations et tous ces moments qui nous appartiennent.
+
+<br><br>
+
+You became someone so special to me.
+Someone I want to laugh with, grow with,
+dream with and keep choosing.
+
+<br><br>
+
+Je ne sais pas ce que l'avenir nous réserve,
+mais je sais que cette année avec toi
+aura toujours une place particulière dans mon cœur.
+
+<br><br>
+
+Thank you for being part of my story.
+
+<br><br>
+
+Happy first anniversary, my love. ❤️
+
+<br><br>
+
+Forever grateful for us.
+</p>
+
+<button onclick="showMemories()">
+Discover our memories ❤️
+</button>
+
+</div>
+
+</section>
+
+<section class="memories" id="memories">
+
+<h2>OUR LITTLE WORLD</h2>
+
+<p class="intro">
+Twenty moments. One story. Two hearts.
+<br>
+Every picture has a story, and every story has you.
+</p>
+
+<div id="photoGallery">
+
+</div>
+
+</section>
+
+<section class="final">
+
+<h2>365 DAYS LATER...</h2>
+
+<p>
+And my heart still chooses you.
+</p>
+
+<div class="heart">❤️</div>
+
+<h2>ONE YEAR WITH YOU</h2>
+
+<p>
+January 1st, 2027
+</p>
+
+<br>
+
+<p>
+I would still choose you, in every lifetime.
+</p>
+
+</section>
+
+<footer>
+Made with love, just for you. ❤️
+</footer>
+
+<script>
+
+function openLetter() {
+    const letter = document.getElementById("letter");
+    letter.style.display = "block";
+    letter.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function showMemories() {
+    document.getElementById("memories").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+const gallery = document.getElementById("photoGallery");
+
+for (let i = 1; i <= 20; i++) {
+
+    const memory = document.createElement("div");
+    memory.className = "memory";
+
+    memory.innerHTML = `
+        <div class="photo">
+            📸 Our memory ${i}
+        </div>
+        <p>One more beautiful moment with you. ❤️</p>
+    `;
+
+    gallery.appendChild(memory);
+}
+
+</script>
+
+</body>
+</html>
